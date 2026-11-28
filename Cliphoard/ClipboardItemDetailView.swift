@@ -67,8 +67,7 @@ struct ClipboardItemDetailView: View {
             dismiss()
             return .handled
         }
-        .onKeyPress(keys: ["c"]) { press in
-            guard press.hasNoCommandModifiers else { return .ignored }
+        .onKeyPress(.return) {
             copy()
             return .handled
         }

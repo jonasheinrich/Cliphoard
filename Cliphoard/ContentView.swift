@@ -142,7 +142,7 @@ struct ContentView: View {
     }
 
     private static let typeToSearchCharacters = CharacterSet.alphanumerics.union(["/"])
-    private static let listShortcutKeys: Set<String> = ["j", "k", "l", "c"]
+    private static let listShortcutKeys: Set<String> = ["j", "k", "l"]
 
     private func startSearch(typing text: String) {
         isSearchFocused = true
@@ -214,13 +214,12 @@ struct ContentView: View {
                 guard press.hasNoCommandModifiers else { return .ignored }
                 return moveSelection(by: -1, proxy: proxy)
             }
-            .onKeyPress(.return) { openSelection() }
             .onKeyPress(keys: [.rightArrow, "l"]) { press in
                 guard press.hasNoCommandModifiers else { return .ignored }
                 return openSelection()
             }
-            .onKeyPress(keys: ["c"]) { press in
-                guard press.hasNoCommandModifiers, let index = selectedIndex else { return .ignored }
+            .onKeyPress(.return) {
+                guard let index = selectedIndex else { return .ignored }
                 copy(monitor.items[index])
                 return .handled
             }

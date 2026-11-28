@@ -37,13 +37,13 @@ Open with ⌘, or from the menu bar icon.
 | List   | ↓ or j                  | Next item                       |
 |        | ↑ or k                  | Previous item                   |
 |        | → or l or ↩             | Open item                       |
-|        | c                       | Copy item                       |
+|        | ↵                       | Copy item                       |
 |        | esc                     | Clear selection                 |
-|        | / or a letter or number | Search <br>(j, k, l and c don't start a search; type / first.)|
+|        | / or a letter or number | Search <br>(j, k, and l don't start a search; type / first.)|
 | Search | ⇥                       | Go to the first result          |
 |        | ⇧⇥ (from the list)      | Back to search                  |
 | Detail | ← or h                  | Back to the list                |
-|        | c                       | Copy item                       |
+|        | ↵                       | Copy item                       |
 | App    | ⌘,                      | Settings                        |
 
 

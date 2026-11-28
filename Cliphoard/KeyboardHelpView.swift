@@ -12,7 +12,7 @@ struct KeyboardHelpView: View {
             Shortcut(keys: ["↓", "j"], action: "Next item"),
             Shortcut(keys: ["↑", "k"], action: "Previous item"),
             Shortcut(keys: ["→", "l", "↩"], action: "Open item"),
-            Shortcut(keys: ["c"], action: "Copy item"),
+            Shortcut(keys: ["↵"], action: "Copy item"),
             Shortcut(keys: ["esc"], action: "Clear selection"),
             Shortcut(keys: ["/", "a–z", "0–9"], action: "Search"),
         ]),
@@ -22,7 +22,7 @@ struct KeyboardHelpView: View {
         ]),
         ("Detail", [
             Shortcut(keys: ["←", "h"], action: "Back to the list"),
-            Shortcut(keys: ["c"], action: "Copy item"),
+            Shortcut(keys: ["↵"], action: "Copy item"),
         ]),
         ("App", [
             Shortcut(keys: ["⌘,"], action: "Settings"),
