@@ -13,6 +13,9 @@ struct ClipboardItemRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
+            CopyButton(isCopied: isCopied, action: onCopy)
+                .buttonStyle(.borderless)
+
             Group {
                 if item.isSecret {
                     Label("••••••••••••", systemImage: "lock.fill")
@@ -26,9 +29,6 @@ struct ClipboardItemRow: View {
             .lineLimit(Self.maxLines)
             .truncationMode(.tail)
             .frame(maxWidth: .infinity, alignment: .leading)
-
-            CopyButton(isCopied: isCopied, action: onCopy)
-                .buttonStyle(.borderless)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
