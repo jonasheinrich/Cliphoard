@@ -7,11 +7,17 @@ struct KeyboardHelpView: View {
         var id: String { action }
     }
 
-    private let sections: [(title: String, shortcuts: [Shortcut])] = [
+    @AppStorage(VimNavigation.key) private var vimNavigation = VimNavigation.defaultValue
+
+    private func keys(_ key: String, vim: String) -> [String] {
+        vimNavigation ? [key, vim] : [key]
+    }
+
+    private var sections: [(title: String, shortcuts: [Shortcut])] { [
         ("List", [
-            Shortcut(keys: ["↓", "j"], action: "Next item"),
-            Shortcut(keys: ["↑", "k"], action: "Previous item"),
-            Shortcut(keys: ["→", "l", "↩"], action: "Open item"),
+            Shortcut(keys: keys("↓", vim: "j"), action: "Next item"),
+            Shortcut(keys: keys("↑", vim: "k"), action: "Previous item"),
+            Shortcut(keys: keys("→", vim: "l") + ["↩"], action: "Open item"),
             Shortcut(keys: ["↵"], action: "Copy item"),
             Shortcut(keys: ["esc"], action: "Clear selection"),
             Shortcut(keys: ["/", "a–z", "0–9"], action: "Search"),
@@ -21,13 +27,13 @@ struct KeyboardHelpView: View {
             Shortcut(keys: ["⇧⇥", "↑"], action: "Back to search (↑ from the first item)"),
         ]),
         ("Detail", [
-            Shortcut(keys: ["←", "h"], action: "Back to the list"),
+            Shortcut(keys: keys("←", vim: "h"), action: "Back to the list"),
             Shortcut(keys: ["↵"], action: "Copy item"),
         ]),
         ("App", [
             Shortcut(keys: ["⌘,"], action: "Settings"),
         ]),
-    ]
+    ] }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -54,7 +60,9 @@ struct KeyboardHelpView: View {
                 }
             }
 
-            Text("j, k, l and c don't start a search; use / first.\nRight-click an item to mark it as secret.")
+            Text(vimNavigation
+                 ? "j, k and l don't start a search; use / first.\nRight-click an item to mark it as secret."
+                 : "Right-click an item to mark it as secret.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -28,6 +28,7 @@ Open with ⌘, or from the menu bar icon.
 
 - **Maximum items**: how many items to keep (default 10,000). The oldest are deleted when the limit is reached.
 - **Secrets**: whether to detect passwords and tokens by their content (on by default).
+- **Vim-style navigation**: use h, j, k and l like the arrow keys (on by default). When off, these letters start a search like any other letter.
 - **Global shortcut**: brings Cliphoard to the front from any app. Off by default; when enabled it defaults to ⌘⇧C and can be changed.
 
 ## Keyboard shortcuts
@@ -39,12 +40,14 @@ Open with ⌘, or from the menu bar icon.
 |        | → or l or ↩             | Open item                       |
 |        | ↵                       | Copy item                       |
 |        | esc                     | Clear selection                 |
-|        | / or a letter or number | Search <br>(j, k, and l don't start a search; type / first.)|
+|        | / or a letter or number | Search <br>(with vim-style navigation, j, k and l don't start a search; type / first.)|
 | Search | ⇥ or ↓                  | Go to the first result          |
 |        | ⇧⇥ (from the list) or ↑ (from the first item) | Back to search |
 | Detail | ← or h                  | Back to the list                |
 |        | ↵                       | Copy item                       |
 | App    | ⌘,                      | Settings                        |
+
+j, k, l and h only work with vim-style navigation turned on in Settings (the default).
 
 
 ## Install

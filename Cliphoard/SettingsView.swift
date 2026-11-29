@@ -12,11 +12,17 @@ enum HistoryLimit {
     }
 }
 
+enum VimNavigation {
+    static let key = "vimNavigation"
+    static let defaultValue = true
+}
+
 struct SettingsView: View {
     let monitor: ClipboardMonitor
     @Bindable var hotKeys: GlobalHotKeyController
 
     @AppStorage(HistoryLimit.key) private var maxItems = HistoryLimit.defaultValue
+    @AppStorage(VimNavigation.key) private var vimNavigation = VimNavigation.defaultValue
     @State private var draftLimit = HistoryLimit.current
     @State private var pendingLimit: Int?
     @AppStorage(SecretDetector.byContentKey) private var detectSecretsByContent = true
@@ -28,6 +34,13 @@ struct SettingsView: View {
                     .multilineTextAlignment(.trailing)
                     .onChange(of: draftLimit) { requestLimit(draftLimit) }
                 Text("When the history is full, the oldest items are deleted.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Keyboard") {
+                Toggle("Vim-style navigation (h, j, k, l)", isOn: $vimNavigation)
+                Text("When off, these letters start a search like any other letter.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

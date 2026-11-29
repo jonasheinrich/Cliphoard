@@ -9,6 +9,7 @@ struct ClipboardItemDetailView: View {
 
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isFocused: Bool
+    @AppStorage(VimNavigation.key) private var vimNavigation = VimNavigation.defaultValue
     @State private var isCopied = false
 
     var body: some View {
@@ -63,7 +64,9 @@ struct ClipboardItemDetailView: View {
         .focused($isFocused)
         .onAppear { isFocused = true }
         .onKeyPress(keys: [.leftArrow, "h"]) { press in
-            guard press.hasNoCommandModifiers else { return .ignored }
+            guard press.hasNoCommandModifiers, vimNavigation || press.characters != "h" else {
+                return .ignored
+            }
             dismiss()
             return .handled
         }

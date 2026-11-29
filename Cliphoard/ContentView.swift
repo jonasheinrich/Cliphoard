@@ -9,6 +9,7 @@ struct ContentView: View {
 
     @State private var path: [ClipboardItem] = []
     @State private var isShowingHelp = false
+    @AppStorage(VimNavigation.key) private var vimNavigation = VimNavigation.defaultValue
     @State private var selectedID: Int64?
     @State private var visibleIDs: Set<Int64> = []
     @FocusState private var isListFocused: Bool
@@ -143,7 +144,12 @@ struct ContentView: View {
     }
 
     private static let typeToSearchCharacters = CharacterSet.alphanumerics.union(["/"])
-    private static let listShortcutKeys: Set<String> = ["j", "k", "l"]
+    private static let vimKeys: Set<String> = ["j", "k", "l"]
+
+    /// With vim navigation off, j/k/l fall through to type-to-search.
+    private func isNavigationKey(_ press: KeyPress) -> Bool {
+        press.hasNoCommandModifiers && (vimNavigation || !Self.vimKeys.contains(press.characters))
+    }
 
     private func startSearch(typing text: String) {
         isSearchFocused = true
@@ -209,11 +215,11 @@ struct ContentView: View {
             .focused($isListFocused)
             .onAppear { isListFocused = true }
             .onKeyPress(keys: [.downArrow, "j"]) { press in
-                guard press.hasNoCommandModifiers else { return .ignored }
+                guard isNavigationKey(press) else { return .ignored }
                 return moveSelection(by: 1, proxy: proxy)
             }
             .onKeyPress(keys: [.upArrow, "k"]) { press in
-                guard press.hasNoCommandModifiers else { return .ignored }
+                guard isNavigationKey(press) else { return .ignored }
                 if selectedIndex == 0 {
                     isSearchFocused = true
                     return .handled
@@ -221,7 +227,7 @@ struct ContentView: View {
                 return moveSelection(by: -1, proxy: proxy)
             }
             .onKeyPress(keys: [.rightArrow, "l"]) { press in
-                guard press.hasNoCommandModifiers else { return .ignored }
+                guard isNavigationKey(press) else { return .ignored }
                 return openSelection()
             }
             .onKeyPress(.return) {
@@ -236,7 +242,7 @@ struct ContentView: View {
             }
             .onKeyPress(characters: Self.typeToSearchCharacters) { press in
                 guard press.hasNoCommandModifiers,
-                      !Self.listShortcutKeys.contains(press.characters.lowercased())
+                      !(vimNavigation && Self.vimKeys.contains(press.characters.lowercased()))
                 else { return .ignored }
                 startSearch(typing: press.characters == "/" ? "" : press.characters)
                 return .handled
