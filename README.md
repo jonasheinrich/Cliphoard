@@ -114,9 +114,9 @@ top of `scripts/release.sh`) to sign and notarize; the cask then drops the
 
 ## Product Questions
 - Typing a letter goes to search but j etc does not. Is that bad UX/confusing?
-- When copying an item from clipboard:
-    - Currently a new item is added with the same text. Should that stay?
-    - If yes: Show as copied from clipboard?
+- When copying an item from Cliphoard:
+    - Currently, when it's not the first item, a new item is added with the same text. Should that stay?
+    - If yes: Show as copied from Cliphoard?
 - Also store rich Text Format and pictures?
 
 ## Later
