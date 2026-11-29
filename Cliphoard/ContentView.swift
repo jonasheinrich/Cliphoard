@@ -174,9 +174,10 @@ struct ContentView: View {
                             isSelected: isSelected(item),
                             isCopied: copiedID != nil && item.id == copiedID,
                             onCopy: { copy(item) },
-                            onToggleSecret: { toggleSecret(item) }
+                            onToggleSecret: { toggleSecret(item) },
+                            onOpenSelection: { open(item) }
                         )
-                        .onTapGesture { open(item) }
+                        .onTapGesture { copy(item) }
                         .accessibilityAddTraits(.isButton)
                         .onAppear {
                             if index >= monitor.items.count - Self.prefetchDistance {

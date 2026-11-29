@@ -82,6 +82,24 @@ struct CopyButton: View {
     }
 }
 
+struct GoToDetailButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(
+                "Go to detail",
+                systemImage: "chevron.right"
+            )
+            .imageScale(.large)
+            .labelStyle(.iconOnly)
+            .contentTransition(.symbolEffect(.replace))
+            .frame(width: 16, height: 16)
+        }
+        .help("Go to detail")
+    }
+}
+
 extension KeyPress {
     var hasNoCommandModifiers: Bool {
         modifiers.intersection([.command, .control, .option]).isEmpty
