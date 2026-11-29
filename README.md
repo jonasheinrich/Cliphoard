@@ -115,7 +115,7 @@ top of `scripts/release.sh`) to sign and notarize; the cask then drops the
 ## Product Questions
 - Typing a letter goes to search but j etc does not. Is that bad UX/confusing?
 - When copying an item from clipboard:
-    - Add a new entry? Currently nothing is added.
+    - Currently a new item is added with the same text. Should that stay?
     - If yes: Show as copied from clipboard?
 - Also store rich Text Format and pictures?
 
