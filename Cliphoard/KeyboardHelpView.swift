@@ -17,8 +17,8 @@ struct KeyboardHelpView: View {
             Shortcut(keys: ["/", "a–z", "0–9"], action: "Search"),
         ]),
         ("Search", [
-            Shortcut(keys: ["⇥"], action: "Go to first result"),
-            Shortcut(keys: ["⇧⇥"], action: "Back to search from the list"),
+            Shortcut(keys: ["⇥", "↓"], action: "Go to first result"),
+            Shortcut(keys: ["⇧⇥", "↑"], action: "Back to search (↑ from the first item)"),
         ]),
         ("Detail", [
             Shortcut(keys: ["←", "h"], action: "Back to the list"),

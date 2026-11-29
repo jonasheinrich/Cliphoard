@@ -19,7 +19,7 @@ struct ContentView: View {
     @State private var timeframe: Timeframe = .anyTime
     private static let searchDelay: Duration = .milliseconds(200)
     @FocusState private var isSearchFocused: Bool
-    @State private var tabMonitor: Any?
+    @State private var searchKeyMonitor: Any?
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
@@ -108,17 +108,18 @@ struct ContentView: View {
         .onChange(of: isSearchFocused) {
             if isSearchFocused { selectedID = nil }
         }
-        .onAppear(perform: installTabMonitor)
-        .onDisappear(perform: removeTabMonitor)
+        .onAppear(perform: installSearchKeyMonitor)
+        .onDisappear(perform: removeSearchKeyMonitor)
     }
 
-    /// The text field consumes Tab before `onKeyPress` sees it, hence the event
-    /// monitor.
-    private func installTabMonitor() {
-        guard tabMonitor == nil else { return }
-        tabMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+    /// The text field consumes Tab and ↓ before `onKeyPress` sees them, hence
+    /// the event monitor.
+    private func installSearchKeyMonitor() {
+        guard searchKeyMonitor == nil else { return }
+        searchKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
             let tabKeyCode: UInt16 = 48
-            guard event.keyCode == tabKeyCode,
+            let downArrowKeyCode: UInt16 = 125
+            guard [tabKeyCode, downArrowKeyCode].contains(event.keyCode),
                   event.modifierFlags.isDisjoint(with: [.shift, .command, .option, .control]),
                   isSearchFocused,
                   !monitor.items.isEmpty
@@ -128,9 +129,9 @@ struct ContentView: View {
         }
     }
 
-    private func removeTabMonitor() {
-        if let tabMonitor { NSEvent.removeMonitor(tabMonitor) }
-        tabMonitor = nil
+    private func removeSearchKeyMonitor() {
+        if let searchKeyMonitor { NSEvent.removeMonitor(searchKeyMonitor) }
+        searchKeyMonitor = nil
     }
 
     private func applyFilter() {
@@ -213,6 +214,10 @@ struct ContentView: View {
             }
             .onKeyPress(keys: [.upArrow, "k"]) { press in
                 guard press.hasNoCommandModifiers else { return .ignored }
+                if selectedIndex == 0 {
+                    isSearchFocused = true
+                    return .handled
+                }
                 return moveSelection(by: -1, proxy: proxy)
             }
             .onKeyPress(keys: [.rightArrow, "l"]) { press in

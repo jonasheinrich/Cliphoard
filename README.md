@@ -40,8 +40,8 @@ Open with ⌘, or from the menu bar icon.
 |        | ↵                       | Copy item                       |
 |        | esc                     | Clear selection                 |
 |        | / or a letter or number | Search <br>(j, k, and l don't start a search; type / first.)|
-| Search | ⇥                       | Go to the first result          |
-|        | ⇧⇥ (from the list)      | Back to search                  |
+| Search | ⇥ or ↓                  | Go to the first result          |
+|        | ⇧⇥ (from the list) or ↑ (from the first item) | Back to search |
 | Detail | ← or h                  | Back to the list                |
 |        | ↵                       | Copy item                       |
 | App    | ⌘,                      | Settings                        |
