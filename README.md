@@ -37,7 +37,7 @@ Open with ⌘, or from the menu bar icon.
 | ------ | ----------------------- | ------------------------------- |
 | List   | ↓ or j                  | Next item                       |
 |        | ↑ or k                  | Previous item                   |
-|        | → or l or ↩             | Open item                       |
+|        | → or l                  | Open item                       |
 |        | ↵                       | Copy item                       |
 |        | esc                     | Clear selection                 |
 |        | / or a letter or number | Search <br>(with vim-style navigation, j, k and l don't start a search; type / first.)|
